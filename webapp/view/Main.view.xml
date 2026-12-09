@@ -1,0 +1,48 @@
+<mvc:View controllerName="com.sapui5.ui5learning.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+    <headerContent>
+            <Button
+                id="refreshButton"
+                text="{i18n>refresh}"
+                icon="sap-icon://refresh"
+                press=".onRefresh" />
+        </headerContent>
+    <subHeader>
+        <Toolbar>
+            <SearchField
+                id="searchField"
+                width="100%"
+                placeholder="Search products..."
+                search=".onSearch" />
+        </Toolbar>
+    </subHeader>
+            <content>
+            <List
+                id="productList"
+                headerText="Northwind Products"
+                items="{/Products}"
+                growing="true"
+                growingThreshold="20">
+                <ObjectListItem
+                    title="{ProductName}"
+                    number="{
+                        parts: [{path: 'UnitPrice'}],
+                        type: 'sap.ui.model.type.Currency',
+                        formatOptions: {showMeasure: false}
+                    }"
+                    numberUnit="USD">
+                    <firstStatus>
+                        <ObjectStatus
+                            text="{= ${UnitsInStock} > 10 ? 'In Stock (' + ${UnitsInStock} + ')' : (${UnitsInStock} > 0 ? 'Low Stock (' + ${UnitsInStock} + ')' : 'Out of Stock') }"
+                            state="{= ${UnitsInStock} > 10 ? 'Success' : (${UnitsInStock} > 0 ? 'Warning' : 'Error') }" />
+                    </firstStatus>
+                    <attributes>
+                        <ObjectAttribute text="{QuantityPerUnit}" />
+                    </attributes>
+                </ObjectListItem>
+            </List>
+        </content>
+    </Page>
+</mvc:View>
