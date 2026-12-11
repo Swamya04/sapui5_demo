@@ -1,0 +1,41 @@
+<mvc:View controllerName="com.sapui5.ui5learning.controller.Detail"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page
+        id="detailPage"
+        title="{ProductName}"
+        showNavButton="true"
+        navButtonPress=".onNavBack">
+        <headerContent>
+            <Button
+                id="reorderButton"
+                text="Request Reorder"
+                type="Emphasized"
+                icon="sap-icon://cart"
+                press=".onReorder" />
+        </headerContent>
+        <content>
+            <ObjectHeader
+                id="detailHeader"
+                title="{ProductName}"
+                number="{
+                    parts: [{path: 'UnitPrice'}],
+                    type: 'sap.ui.model.type.Currency',
+                    formatOptions: {showMeasure: false}
+                }"
+                numberUnit="USD">
+                <attributes>
+                    <ObjectAttribute id="attrCategory" title="Category" text="{Category/CategoryName}" />
+                    <ObjectAttribute id="attrQty" title="Packaging" text="{QuantityPerUnit}" />
+                    <ObjectAttribute id="attrStock" title="In Stock" text="{UnitsInStock} units (Reorder at {ReorderLevel})" />
+                </attributes>
+            </ObjectHeader>
+            <List id="supplierList" headerText="Supplier Details">
+                <DisplayListItem id="supCompany" label="Company" value="{Supplier/CompanyName}" />
+                <DisplayListItem id="supContact" label="Contact" value="{Supplier/ContactName} ({Supplier/ContactTitle})" />
+                <DisplayListItem id="supPhone" label="Phone" value="{Supplier/Phone}" />
+                <DisplayListItem id="supLocation" label="Location" value="{Supplier/City}, {Supplier/Country}" />
+            </List>
+        </content>
+    </Page>
+</mvc:View>

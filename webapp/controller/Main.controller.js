@@ -19,6 +19,14 @@ sap.ui.define([
             this._applyFilters();
         },
 
+                onProductPress: function (oEvent) {
+            var oItem = oEvent.getSource();
+            var sProductId = oItem.getBindingContext().getProperty("ProductID");
+            this.getOwnerComponent().getRouter().navTo("RouteDetail", {
+                productId: sProductId
+            });
+        },
+
         onCategoryChange: function () {
             this._applyFilters();
         },
@@ -36,6 +44,7 @@ sap.ui.define([
             }
 
             this.byId("productList").getBinding("items").filter(aFilters);
+        
         }
     });
 });

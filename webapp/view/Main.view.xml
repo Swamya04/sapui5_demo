@@ -12,7 +12,7 @@
         </headerContent>
     <subHeader>
         <Toolbar id="searchToolbar">
-                        <Select
+            <Select
                 id="categorySelect"
                 width="200px"
                 items="{/Categories}"
@@ -27,34 +27,53 @@
         </Toolbar>
     </subHeader>
             <content>
-            <List
-                id="productList"
-                headerText="Northwind Products"
-                items="{/Products}"
-                growing="true"
-                growingThreshold="20">
-                <ObjectListItem
-                    id="productItem"
-                    title="{ProductName}"
-                    number="{
-                        parts: [{path: 'UnitPrice'}],
-                        type: 'sap.ui.model.type.Currency',
-                        formatOptions: {showMeasure: false}
-                    }"
-                    numberUnit="USD">
-                    <firstStatus>
-                        <ObjectStatus
-                            id="productStatus"
-                            text="{= ${UnitsInStock} > 10 ? 'In Stock (' + ${UnitsInStock} + ')' : (${UnitsInStock} > 0 ? 'Low Stock (' + ${UnitsInStock} + ')' : 'Out of Stock') }"
-                            state="{= ${UnitsInStock} > 10 ? 'Success' : (${UnitsInStock} > 0 ? 'Warning' : 'Error') }" />
-                    </firstStatus>
-                    <attributes>
-                        <ObjectAttribute
-                            id="productAttribute"
-                            text="{QuantityPerUnit}" />
-                    </attributes>
-                </ObjectListItem>
-            </List>
+                <Table
+                    id="productList"
+                    headerText="Warehouse Inventory"
+                    items="{/Products}"
+                    growing="true"
+                    growingThreshold="20">
+                        <columns>
+                            <Column id="colProduct">
+                                <Text id="lblProduct" text="Product" />
+                            </Column>
+                        <Column id="colPrice" hAlign="End" minScreenWidth="Tablet" demandPopin="true">
+                                <Text id="lblPrice" text="Unit Price" />
+                        </Column>
+                        <Column id="colReorder" hAlign="Center" minScreenWidth="Tablet" demandPopin="true">
+                                <Text id="lblReorder" text="Reorder Level" />
+                        </Column>
+                        <Column id="colStock" hAlign="End">
+                                <Text id="lblStock" text="Stock Status" />
+                        </Column>
+                    </columns>
+                    <items>
+                        <ColumnListItem
+                        id="productRow"
+                        type="Navigation"
+                        press=".onProductPress">
+                        <cells>
+                            <ObjectIdentifier
+                                id="cellProduct"
+                                title="{ProductName}"
+                                text="{QuantityPerUnit}" />
+                            <ObjectNumber
+                                id="cellPrice"
+                                number="{
+                                    parts: [{path: 'UnitPrice'}],
+                                    type: 'sap.ui.model.type.Currency',
+                                    formatOptions: {showMeasure: false}
+                                }"
+                                unit="USD" />
+                            <Text id="cellReorder" text="{ReorderLevel} units" />
+                            <ObjectStatus
+                                id="cellStock"
+                                text="{= ${UnitsInStock} > 10 ? 'In Stock (' + ${UnitsInStock} + ')' : (${UnitsInStock} > 0 ? 'Low Stock (' + ${UnitsInStock} + ')' : 'Out of Stock') }"
+                                state="{= ${UnitsInStock} > 10 ? 'Success' : (${UnitsInStock} > 0 ? 'Warning' : 'Error') }" />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
         </content>
     </Page>
 </mvc:View>
