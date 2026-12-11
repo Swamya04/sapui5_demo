@@ -10,22 +10,32 @@ sap.ui.define([
         onInit: function () {
         },
 
-        onRefresh: function (){
+        onRefresh: function () {
             this.byId("productList").getBinding("items").refresh();
             MessageToast.show("Product list refreshed");
         },
 
-        onSearch: function (oEvent) {
-            var sQuery = oEvent.getParameter("query");
+        onSearch: function () {
+            this._applyFilters();
+        },
+
+        onCategoryChange: function () {
+            this._applyFilters();
+        },
+
+        _applyFilters: function () {
+            var sQuery = this.byId("searchField").getValue();
+            var sCategoryId = this.byId("categorySelect").getSelectedKey();
             var aFilters = [];
 
             if (sQuery) {
                 aFilters.push(new Filter("ProductName", FilterOperator.Contains, sQuery));
             }
+            if (sCategoryId) {
+                aFilters.push(new Filter("CategoryID", FilterOperator.EQ, sCategoryId));
+            }
 
-            var oList = this.byId("productList");
-            var oBinding = oList.getBinding("items");
-            oBinding.filter(aFilters);
+            this.byId("productList").getBinding("items").filter(aFilters);
         }
     });
 });

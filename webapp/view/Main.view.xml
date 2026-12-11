@@ -1,5 +1,6 @@
 <mvc:View controllerName="com.sapui5.ui5learning.controller.Main"
     xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
     xmlns="sap.m">
     <Page id="page" title="{i18n>title}">
     <headerContent>
@@ -10,7 +11,14 @@
                 press=".onRefresh" />
         </headerContent>
     <subHeader>
-        <Toolbar>
+        <Toolbar id="searchToolbar">
+                        <Select
+                id="categorySelect"
+                width="200px"
+                items="{/Categories}"
+                change=".onCategoryChange">
+                <core:Item id="categoryItem" key="{CategoryID}" text="{CategoryName}" />
+            </Select>
             <SearchField
                 id="searchField"
                 width="100%"
@@ -26,6 +34,7 @@
                 growing="true"
                 growingThreshold="20">
                 <ObjectListItem
+                    id="productItem"
                     title="{ProductName}"
                     number="{
                         parts: [{path: 'UnitPrice'}],
@@ -35,11 +44,14 @@
                     numberUnit="USD">
                     <firstStatus>
                         <ObjectStatus
+                            id="productStatus"
                             text="{= ${UnitsInStock} > 10 ? 'In Stock (' + ${UnitsInStock} + ')' : (${UnitsInStock} > 0 ? 'Low Stock (' + ${UnitsInStock} + ')' : 'Out of Stock') }"
                             state="{= ${UnitsInStock} > 10 ? 'Success' : (${UnitsInStock} > 0 ? 'Warning' : 'Error') }" />
                     </firstStatus>
                     <attributes>
-                        <ObjectAttribute text="{QuantityPerUnit}" />
+                        <ObjectAttribute
+                            id="productAttribute"
+                            text="{QuantityPerUnit}" />
                     </attributes>
                 </ObjectListItem>
             </List>
