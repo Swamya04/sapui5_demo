@@ -24,9 +24,24 @@
                 width="100%"
                 placeholder="Search products..."
                 search=".onSearch" />
+                <Button id="sortButton"
+                    text="Sort"
+                    press=".onSortStock"
+                    icon="sap-icon://sort"
+                    tooltip="Sort by stock" />
         </Toolbar>
     </subHeader>
-            <content>
+        <content>
+            <IconTabBar
+                id="stockTabBar"
+                select=".onQuickFilter"
+                expandable="false">
+                <items>
+                    <IconTabFilter id="tabAll" key="all" text="All Products" icon="sap-icon://product" />
+                    <IconTabFilter id="tabLow" key="low" text="Low Stock (1-10)" icon="sap-icon://warning" iconColor="Critical" />
+                    <IconTabFilter id="tabOut" key="out" text="Out of Stock" icon="sap-icon://error" iconColor="Negative" />
+                </items>
+                <content>
                 <Table
                     id="productList"
                     headerText="Warehouse Inventory"
@@ -68,12 +83,14 @@
                             <Text id="cellReorder" text="{ReorderLevel} units" />
                             <ObjectStatus
                                 id="cellStock"
-                                text="{= ${UnitsInStock} > 10 ? 'In Stock (' + ${UnitsInStock} + ')' : (${UnitsInStock} > 0 ? 'Low Stock (' + ${UnitsInStock} + ')' : 'Out of Stock') }"
-                                state="{= ${UnitsInStock} > 10 ? 'Success' : (${UnitsInStock} > 0 ? 'Warning' : 'Error') }" />
-                        </cells>
-                    </ColumnListItem>
-                </items>
-            </Table>
+                                text="{path: 'UnitsInStock', formatter: '.formatter.stockText'}"
+                                state="{path: 'UnitsInStock', formatter: '.formatter.stockState'}"/>
+                            </cells>
+                     </ColumnListItem>
+                    </items>
+                </Table>
+            </content>
+        </IconTabBar>
         </content>
     </Page>
 </mvc:View>
